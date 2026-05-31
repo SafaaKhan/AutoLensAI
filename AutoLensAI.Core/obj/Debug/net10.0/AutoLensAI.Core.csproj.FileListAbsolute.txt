@@ -1,0 +1,11 @@
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Core\bin\Debug\net10.0\AutoLensAI.Core.deps.json
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Core\bin\Debug\net10.0\AutoLensAI.Core.dll
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Core\bin\Debug\net10.0\AutoLensAI.Core.pdb
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Core\obj\Debug\net10.0\AutoLensAI.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Core\obj\Debug\net10.0\AutoLensAI.Core.AssemblyInfoInputs.cache
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Core\obj\Debug\net10.0\AutoLensAI.Core.AssemblyInfo.cs
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Core\obj\Debug\net10.0\AutoLensAI.Core.csproj.CoreCompileInputs.cache
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Core\obj\Debug\net10.0\AutoLensAI.Core.dll
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Core\obj\Debug\net10.0\refint\AutoLensAI.Core.dll
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Core\obj\Debug\net10.0\AutoLensAI.Core.pdb
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Core\obj\Debug\net10.0\ref\AutoLensAI.Core.dll

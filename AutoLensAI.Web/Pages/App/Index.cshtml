@@ -1,0 +1,146 @@
+@page
+@model AutoLensAI.Web.Pages.App.IndexModel
+@{ ViewData["Title"] = "Vehicle Inspection App"; }
+
+<div class="container-fluid px-4 py-4">
+
+  <!-- Header -->
+  <div class="d-flex align-items-start justify-content-between flex-wrap gap-3 mb-4">
+    <div>
+      <p class="text-acc mb-1" style="font-size:10px;letter-spacing:4px;text-transform:uppercase">Vehicle Inspection Portal</p>
+      <h1 class="fw-bold mb-1" style="font-size:clamp(24px,4vw,42px)">5-ANGLE INSPECTION</h1>
+      <p class="text-mu2 small">Upload all 5 required angles • AI verifies liveness, view, and quality</p>
+    </div>
+    <div class="bg-s2 rounded-3 p-3 text-end" style="border:1px solid var(--al-bd)">
+      <div class="mono small text-mu2">Session: <span class="text-acc" id="sessionCode">—</span></div>
+      <div class="small text-mu" id="sessionTime">—</div>
+    </div>
+  </div>
+
+  <!-- Liveness warning -->
+  <div class="alert d-flex align-items-start gap-2 mb-4" style="background:rgba(255,181,71,.06);border:1px solid rgba(255,181,71,.2);border-radius:10px">
+    <span>📸</span>
+    <div class="small" style="color:rgba(255,181,71,.9)">
+      <strong style="color:var(--al-warn)">Live Photo Enforcement Active:</strong>
+      Screenshots, photos of screens, AI-generated or internet-downloaded images are automatically rejected.
+      EXIF metadata is checked on each upload.
+    </div>
+  </div>
+
+  @if (Model.Error is not null)
+  {
+    <div class="alert alert-danger">@Model.Error</div>
+  }
+
+  <!-- Upload form -->
+  <form method="post" enctype="multipart/form-data" id="uploadForm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="VehicleRef" id="vehicleRefInput"/>
+
+    <!-- 5 Slots grid -->
+    <div class="row g-3 mb-4">
+      @{ var slots = new[]{ ("front","Front View","🚗"),("rear","Rear View","🔙"),
+                            ("left","Left Side","◀"),("right","Right Side","▶"),("chassis","Chassis/VIN","🔢") }; }
+      @for(int i=0;i<slots.Length;i++)
+      {
+        var (slotId, slotLabel, slotIcon) = slots[i];
+        <div class="col-6 col-md-4 col-xl" id="slotWrap-@slotId">
+          <div class="al-slot" id="slot-@slotId">
+            <!-- Header -->
+            <div class="al-slot-head">
+              <div class="d-flex align-items-center gap-2">
+                <div class="al-slot-num">@(i+1)</div>
+                <span>@slotIcon</span>
+                <span style="font-size:11px;font-weight:600">@slotLabel</span>
+              </div>
+              <div class="al-badge-dot" id="dot-@slotId" style="width:8px;height:8px;background:var(--al-bd2);border-radius:50%"></div>
+            </div>
+            <!-- Drop zone -->
+            <div class="al-slot-drop" id="drop-@slotId"
+                 ondragover="event.preventDefault();this.classList.add('drag-over')"
+                 ondragleave="this.classList.remove('drag-over')"
+                 ondrop="handleDrop(event,'@slotId')">
+              <input type="file" name="@slotId" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer"
+                     onchange="onFileSelected('@slotId', this)"/>
+              <div class="fs-4 opacity-25">+</div>
+              <div class="text-mu" style="font-size:9px;text-align:center">Drop or tap<br>to upload</div>
+            </div>
+            <!-- Preview (hidden until file chosen) -->
+            <div id="prev-@slotId" style="display:none" class="position-relative mx-2 mb-2">
+              <img id="img-@slotId" style="width:100%;height:110px;object-fit:cover;border-radius:9px" src=""/>
+              <div class="scan-line" id="scan-@slotId" style="display:none"></div>
+              <!-- Liveness reject overlay -->
+              <div id="liveReject-@slotId" class="liveness-reject" style="display:none">
+                <div>🚫</div>
+                <div style="font-size:8px;color:var(--al-err);letter-spacing:1px">NOT LIVE</div>
+              </div>
+              <!-- EXIF badge -->
+              <span id="exifBadge-@slotId" class="exif-badge" style="display:none"></span>
+              <!-- Clear btn -->
+              <button type="button" onclick="clearSlot('@slotId')"
+                style="position:absolute;top:5px;right:5px;background:rgba(255,69,96,.2);border:1px solid rgba(255,69,96,.35);color:var(--al-err);border-radius:4px;padding:2px 6px;font-size:9px;cursor:pointer">✕</button>
+              <!-- Reupload overlay -->
+              <div id="reupload-@slotId" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:rgba(255,107,71,.12);border-radius:9px">
+                <div style="background:var(--al-acc3);color:#07070f;border-radius:8px;padding:8px 14px;text-align:center;font-weight:700;font-size:13px;cursor:pointer;position:relative">
+                  🔄 REUPLOAD<br><small style="font-weight:400;font-size:9px">Tap to replace</small>
+                  <input type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer" onchange="onFileSelected('@slotId',this)"/>
+                </div>
+              </div>
+            </div>
+            <!-- Mini result tags -->
+            <div id="tags-@slotId" class="px-2 pb-2 d-flex flex-wrap gap-1"></div>
+            <!-- Rejection reason -->
+            <div id="reason-@slotId" class="px-2 pb-2 text-err" style="font-size:8px;display:none"></div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Progress + Analyze button -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+      <div>
+        <div class="small text-mu2 mb-1"><span id="upCount" class="text-tx fw-semibold">0</span> of 5 images ready</div>
+        <div style="height:4px;background:var(--al-s3);border-radius:100px;width:200px;overflow:hidden">
+          <div id="progBar" style="height:100%;width:0%;background:var(--al-acc);border-radius:100px;transition:width .4s"></div>
+        </div>
+      </div>
+      <button type="button" id="analyzeBtn" class="btn al-btn-acc px-4 py-2 fw-bold fs-6 d-flex align-items-center gap-2" disabled onclick="analyzeAll()">
+        <i class="bi bi-search"></i>
+        <span id="btnTxt">ANALYZE ALL</span>
+        <span id="btnSp" class="spinner-border spinner-border-sm" style="display:none"></span>
+      </button>
+    </div>
+  </form>
+
+  <!-- RESULTS SECTION -->
+  <div id="resultsSec" style="display:none">
+    <!-- Summary bar -->
+    <div class="row g-3 mb-3" id="summaryBar">
+      <div class="col"><div class="al-kpi"><div class="al-kpi-val text-acc" id="sumTotal">0</div><div class="al-kpi-lbl">Total</div></div></div>
+      <div class="col"><div class="al-kpi"><div class="al-kpi-val text-ok"  id="sumAcc">0</div><div class="al-kpi-lbl">Accepted</div></div></div>
+      <div class="col"><div class="al-kpi"><div class="al-kpi-val text-err" id="sumRej">0</div><div class="al-kpi-lbl">Rejected</div></div></div>
+      <div class="col"><div class="al-kpi"><div class="al-kpi-val text-acc2" id="sumVin">0</div><div class="al-kpi-lbl">VINs</div></div></div>
+      <div class="col"><div class="al-kpi"><div class="al-kpi-val" style="color:var(--al-acc3)" id="sumPlate">0</div><div class="al-kpi-lbl">Plates</div></div></div>
+    </div>
+
+    <!-- Overall verdict -->
+    <div id="overallVerdict" class="rounded-3 p-4 mb-4 d-flex align-items-center gap-3 flex-wrap" style="border:1.5px solid var(--al-bd)">
+      <div id="ovIcon" class="fs-2">⏳</div>
+      <div class="flex-grow-1">
+        <div id="ovTitle" class="fw-bold fs-5">ANALYZING…</div>
+        <div id="ovSub" class="small text-mu2">Processing images…</div>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn al-btn-acc btn-sm" onclick="downloadReport()"><i class="bi bi-download me-1"></i>Download Report</button>
+        <button class="btn al-btn-ghost btn-sm" onclick="shareSession()"><i class="bi bi-link-45deg me-1"></i>Share Session</button>
+      </div>
+    </div>
+
+    <!-- Per-image result cards -->
+    <div id="rcards" class="row g-3"></div>
+  </div>
+</div>
+
+@section Scripts {
+<script src="~/js/app.js"></script>
+}

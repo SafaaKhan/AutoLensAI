@@ -1,0 +1,17 @@
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\obj\Debug\net10.0\AutoLensAI.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\obj\Debug\net10.0\AutoLensAI.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\obj\Debug\net10.0\AutoLensAI.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\obj\Debug\net10.0\AutoLensAI.Infrastructure.AssemblyInfo.cs
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\obj\Debug\net10.0\AutoLensAI.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\bin\Debug\net10.0\AutoLensAI.Infrastructure.deps.json
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\bin\Debug\net10.0\AutoLensAI.Infrastructure.runtimeconfig.json
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\bin\Debug\net10.0\AutoLensAI.Infrastructure.dll
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\bin\Debug\net10.0\AutoLensAI.Infrastructure.pdb
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\bin\Debug\net10.0\AutoLensAI.Core.dll
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\bin\Debug\net10.0\AutoLensAI.Core.pdb
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\obj\Debug\net10.0\AutoLens.B9AC78DF.Up2Date
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\obj\Debug\net10.0\AutoLensAI.Infrastructure.dll
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\obj\Debug\net10.0\refint\AutoLensAI.Infrastructure.dll
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\obj\Debug\net10.0\AutoLensAI.Infrastructure.pdb
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\obj\Debug\net10.0\AutoLensAI.Infrastructure.genruntimeconfig.cache
+C:\Users\sikhan\source\repos\AutoLensAI\AutoLensAI-dotnet10\AutoLensAI\AutoLensAI.Infrastructure\obj\Debug\net10.0\ref\AutoLensAI.Infrastructure.dll

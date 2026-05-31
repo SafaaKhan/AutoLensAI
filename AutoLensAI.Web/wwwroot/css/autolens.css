@@ -1,0 +1,129 @@
+/* AutoLens AI — Custom CSS (layered over Bootstrap 5 dark) */
+:root {
+  --al-bg:       #07070f;
+  --al-s1:       #0e0e1b;
+  --al-s2:       #151522;
+  --al-s3:       #1c1c2a;
+  --al-bd:       #232336;
+  --al-bd2:      #2d2d44;
+  --al-acc:      #e8ff47;
+  --al-acc2:     #47c8ff;
+  --al-acc3:     #ff6b47;
+  --al-tx:       #ededf8;
+  --al-mu:       #52527a;
+  --al-mu2:      #7878a0;
+  --al-ok:       #3dffa0;
+  --al-warn:     #ffb547;
+  --al-err:      #ff4560;
+}
+
+/* ── Page ──────────────────────────────────────────────────────────────── */
+.al-body { background: var(--al-bg); color: var(--al-tx); min-height: 100vh; display:flex; flex-direction:column; }
+
+/* ── Navbar ────────────────────────────────────────────────────────────── */
+.al-nav { background: rgba(7,7,15,.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--al-bd); }
+.al-logo-mark { width:32px;height:32px;background:var(--al-acc);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#07070f; }
+.al-logo-word { font-family:'Segoe UI',sans-serif;font-weight:700;font-size:16px;letter-spacing:1px; }
+.al-nav .nav-link { color: var(--al-mu2) !important; font-size:13px; transition:color .2s; }
+.al-nav .nav-link:hover { color: var(--al-tx) !important; }
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.al-btn-acc { background:var(--al-acc);color:#07070f;border:none;font-weight:600; }
+.al-btn-acc:hover { background:#f5ff6e;color:#07070f; }
+.al-btn-ghost { background:none;border:1px solid var(--al-bd2);color:var(--al-tx); }
+.al-btn-ghost:hover { border-color:var(--al-acc);color:var(--al-acc); }
+
+/* ── Hero ──────────────────────────────────────────────────────────────── */
+.al-hero { padding: 80px 0 60px; text-align:center; position:relative; }
+.al-hero-title { font-size:clamp(40px,7vw,88px);font-weight:800;letter-spacing:-1px;line-height:.95; }
+.al-hero-acc { color:var(--al-acc); }
+.al-hero-sub { font-size:clamp(14px,1.5vw,17px);color:var(--al-mu2);max-width:560px;margin:0 auto;line-height:1.75; }
+.al-badge { display:inline-flex;align-items:center;gap:7px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--al-acc);padding:5px 14px;border:1px solid rgba(232,255,71,.25);border-radius:4px;margin-bottom:20px; }
+.al-badge-dot { width:6px;height:6px;background:var(--al-ok);border-radius:50%;animation:blink 1.8s infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:.3} }
+
+/* ── Stat cards ─────────────────────────────────────────────────────────── */
+.al-stat { background:var(--al-s1);border:1px solid var(--al-bd);border-radius:12px;padding:20px;text-align:center; }
+.al-stat-val { font-size:36px;font-weight:800;color:var(--al-acc);line-height:1; }
+.al-stat-lbl { font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--al-mu);margin-top:4px; }
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+.al-card { background:var(--al-s1);border:1px solid var(--al-bd);border-radius:14px;transition:border-color .25s,transform .25s; }
+.al-card:hover { border-color:var(--al-bd2);transform:translateY(-2px); }
+.al-card-head { padding:14px 18px;border-bottom:1px solid var(--al-bd);background:var(--al-s2);border-radius:14px 14px 0 0; }
+
+/* ── Feature icon wrap ──────────────────────────────────────────────────── */
+.al-icon-wrap { width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0; }
+.al-icon-y { background:rgba(232,255,71,.1); }
+.al-icon-b { background:rgba(71,200,255,.1); }
+.al-icon-g { background:rgba(61,255,160,.1); }
+.al-icon-o { background:rgba(255,107,71,.1); }
+.al-icon-p { background:rgba(180,127,255,.1); }
+
+/* ── Tags / pills ───────────────────────────────────────────────────────── */
+.al-tag { display:inline-flex;align-items:center;gap:3px;font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid; }
+.al-tag-g { background:rgba(61,255,160,.07);border-color:rgba(61,255,160,.2);color:var(--al-ok); }
+.al-tag-r { background:rgba(255,69,96,.07);border-color:rgba(255,69,96,.2);color:var(--al-err); }
+.al-tag-b { background:rgba(71,200,255,.07);border-color:rgba(71,200,255,.2);color:var(--al-acc2); }
+.al-tag-y { background:rgba(232,255,71,.07);border-color:rgba(232,255,71,.2);color:var(--al-acc); }
+.al-tag-o { background:rgba(255,107,71,.07);border-color:rgba(255,107,71,.2);color:var(--al-acc3); }
+.al-tag-unique { background:rgba(232,255,71,.1);border-color:rgba(232,255,71,.2);color:var(--al-acc);font-family:monospace;font-size:9px;letter-spacing:1px; }
+
+/* ── Upload slots ───────────────────────────────────────────────────────── */
+.al-slot { background:var(--al-s1);border:1.5px solid var(--al-bd);border-radius:14px;overflow:hidden;transition:border-color .25s; }
+.al-slot.has-file { border-color:var(--al-bd2); }
+.al-slot.analyzing { border-color:var(--al-acc);animation:slotPulse 1.6s ease-in-out infinite; }
+.al-slot.accepted  { border-color:rgba(61,255,160,.5); }
+.al-slot.rejected  { border-color:rgba(255,69,96,.5); }
+.al-slot.needs-reupload { border-color:rgba(255,107,71,.5);animation:reupPulse 2s ease-in-out infinite; }
+@keyframes slotPulse  { 0%,100%{box-shadow:0 0 0 rgba(232,255,71,0)}50%{box-shadow:0 0 16px rgba(232,255,71,.15)} }
+@keyframes reupPulse  { 0%,100%{box-shadow:0 0 0 rgba(255,107,71,0)}50%{box-shadow:0 0 14px rgba(255,107,71,.2)} }
+
+.al-slot-head { padding:8px 12px;background:var(--al-s2);border-bottom:1px solid var(--al-bd);display:flex;align-items:center;justify-content:space-between; }
+.al-slot-num  { width:18px;height:18px;background:var(--al-acc);color:#07070f;border-radius:4px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center; }
+.al-slot-drop { height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px dashed transparent;margin:8px;border-radius:9px;background:var(--al-s3);cursor:pointer;transition:all .2s;position:relative; }
+.al-slot-drop:hover,.al-slot-drop.drag-over { border-color:var(--al-acc);background:rgba(232,255,71,.04); }
+.al-slot-preview { position:relative;margin:8px;border-radius:9px;overflow:hidden;height:110px; }
+.al-slot-preview img { width:100%;height:100%;object-fit:cover; }
+.scan-line { position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(232,255,71,.8),transparent);animation:scanDown 1.8s ease-in-out infinite; }
+@keyframes scanDown { 0%{top:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:100%;opacity:0} }
+.liveness-reject { position:absolute;inset:0;background:rgba(255,69,96,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:9px; }
+.exif-badge { position:absolute;top:5px;left:5px;font-size:8px;padding:2px 6px;border-radius:4px; }
+
+/* ── Result cards ────────────────────────────────────────────────────────── */
+.al-result-card { background:var(--al-s1);border:1px solid var(--al-bd);border-radius:13px;overflow:hidden;margin-bottom:14px; }
+.al-result-head { padding:12px 16px;background:var(--al-s2);border-bottom:1px solid var(--al-bd);display:flex;align-items:center;justify-content:space-between; }
+.al-score-bar { height:4px;background:var(--al-s3);border-radius:100px;overflow:hidden; }
+.al-score-fill { height:100%;border-radius:100px;transition:width 1.2s ease; }
+
+/* ── Admin KPI ───────────────────────────────────────────────────────────── */
+.al-kpi { background:var(--al-s1);border:1px solid var(--al-bd);border-radius:13px;padding:20px; }
+.al-kpi-val { font-size:42px;font-weight:800;line-height:1; }
+.al-kpi-lbl { font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--al-mu); }
+
+/* ── Table ───────────────────────────────────────────────────────────────── */
+.al-table { --bs-table-bg:transparent;--bs-table-border-color:var(--al-bd); }
+.al-table th { font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--al-mu);border-bottom-color:var(--al-bd) !important; }
+.al-table td { font-size:12px;vertical-align:middle;border-bottom-color:rgba(35,35,54,.5) !important; }
+
+/* ── Verdict chips ───────────────────────────────────────────────────────── */
+.vchip { font-size:9px;padding:3px 9px;border-radius:100px;border:1px solid;font-family:monospace; }
+.vchip-v { background:rgba(61,255,160,.1);border-color:rgba(61,255,160,.3);color:var(--al-ok); }
+.vchip-i { background:rgba(255,69,96,.1);border-color:rgba(255,69,96,.3);color:var(--al-err); }
+.vchip-w { background:rgba(255,181,71,.1);border-color:rgba(255,181,71,.3);color:var(--al-warn); }
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.al-footer { border-top:1px solid var(--al-bd);background:var(--al-s1); }
+
+/* ── Misc ────────────────────────────────────────────────────────────────── */
+.mono { font-family: 'Consolas','Courier New',monospace; }
+.text-acc  { color:var(--al-acc)!important; }
+.text-acc2 { color:var(--al-acc2)!important; }
+.text-ok   { color:var(--al-ok)!important; }
+.text-err  { color:var(--al-err)!important; }
+.text-warn { color:var(--al-warn)!important; }
+.text-mu   { color:var(--al-mu)!important; }
+.text-mu2  { color:var(--al-mu2)!important; }
+.bg-s1 { background:var(--al-s1)!important; }
+.bg-s2 { background:var(--al-s2)!important; }
+.border-al { border-color:var(--al-bd)!important; }
